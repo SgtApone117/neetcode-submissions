@@ -1,0 +1,2 @@
+-- Write your query below
+select seller_name from seller where seller_id NOT IN (select seller_id from orders where customer_id IN (select customer_id from customer) AND EXTRACT(YEAR from sale_date) = '2020') ORDER BY seller_name;
